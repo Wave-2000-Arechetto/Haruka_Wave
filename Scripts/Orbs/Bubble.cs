@@ -89,15 +89,36 @@ public class BubbleOrb : ModOrbTemplate
 
     public override async Task BeforeDamageReceived(PlayerChoiceContext choiceContext, Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
     {
-        if ((int)amount > (int)target.Block
-            && dealer != null
-            && dealer.Side == CombatSide.Enemy
-            && Owner.PlayerCombatState?.OrbQueue.Orbs[0] is BubbleOrb
-            && target == Owner.Creature)
-        {
-            await OrbCmd.EvokeNext(choiceContext, Owner, true);
-        }
+        
     }
+
+    public override async Task BeforeAttack(AttackCommand command)
+    {
+        
+        if (command._damagePerHit * command._hitCount <= command._singleTarget?.Block || Owner.PlayerCombatState?.OrbQueue.Orbs is not { Count: > 0 } orbs || orbs[0] != this)
+        {
+            return;
+        }
+
+        
+        if (command.Attacker == null || command.Attacker.Side != CombatSide.Enemy)
+        {
+            return;
+        }
+
+        
+        if (command.TargetSide != CombatSide.Player)
+        {
+            return;
+        }
+
+        
+        await OrbCmd.EvokeNext(new BlockingPlayerChoiceContext(), Owner, true);
+    }
+
+
+    
+
         
         
 }
