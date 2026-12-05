@@ -94,8 +94,11 @@ public class BubbleOrb : ModOrbTemplate
 
     public override async Task BeforeAttack(AttackCommand command)
     {
-        
-        if (command._damagePerHit * command._hitCount <= command._singleTarget?.Block || Owner.PlayerCombatState?.OrbQueue.Orbs is not { Count: > 0 } orbs || orbs[0] != this)
+        var dealer = command.Attacker;
+        if (!Traverse.Create(command).Method("GetPossibleTargets").GetValue<IReadOnlyList<Creature>>().Contains(Owner.Creature) 
+        || command._damagePerHit * command._hitCount <= Owner.Creature.Block 
+        || Owner.PlayerCombatState?.OrbQueue.Orbs is not { Count: > 0 } orbs 
+        || orbs[0] != this)
         {
             return;
         }
