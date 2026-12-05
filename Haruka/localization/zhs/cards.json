@@ -116,7 +116,7 @@
 	"HARUKA_CARD_STAGE_ROTATION.description": "交换你的前两个充能球的位置，并触发它们的[gold]激发[/gold]效果。",
 	
 	"HARUKA_CARD_ENTER_STAGE.title":"登台",
-	"HARUKA_CARD_ENTER_STAGE.description": "对所有敌人造成{Damage:diff()}点伤害。\n在最前方[gold]生成[/gold]1个[gold]浮泡[/gold]充能球。",
+	"HARUKA_CARD_ENTER_STAGE.description": "对所有敌人造成{Damage:diff()}点伤害。\n在最前方[gold]生成[/gold]1个[gold]聚光灯[/gold]充能球。",
 
 	"HARUKA_CARD_FESTIVAL.title":"花火大会",
 	"HARUKA_CARD_FESTIVAL.description": "[gold]生成[/gold]1个[gold]花火[/gold]充能球。",
@@ -191,7 +191,7 @@
 	
 
 	"HARUKA_CARD_SUPPORT.title":"扶持",
-	"HARUKA_CARD_SUPPORT.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n如果[gold]澪[/gold]在场，获得{energyPrefix:energyIcons(1)}。",
+	"HARUKA_CARD_SUPPORT.description": "将[gold]斩[/gold]放入手牌。\n如果[gold]澪[/gold]在场，本回合使手牌中的所有[gold]斩[/gold]和[gold]寒晖[/gold]可以免费打出。",
 
 	"HARUKA_CARD_STUNT.title": "特技动作",
 	"HARUKA_CARD_STUNT.description":"抽{Cards:diff()}张牌。\n你的回合结束时，[gold]惊吓[/gold]3。",

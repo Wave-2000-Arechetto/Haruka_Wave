@@ -49,8 +49,8 @@ namespace Haruka.Scripts.Cards.Common
         // 升级后的效果逻辑
         protected override void OnUpgrade()
         {
-            DynamicVars.Block.UpgradeValueBy(2);
-            DynamicVars["FocusPower"].UpgradeValueBy(1);
+            DynamicVars.Block.UpgradeValueBy(3);
+            
         }
     }
 }

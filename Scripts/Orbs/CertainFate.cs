@@ -1,6 +1,7 @@
 using System.Reflection;
 using Godot;
 using HarmonyLib;
+using Haruka.Scripts.Monster;
 using Haruka.Scripts.Powers;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -90,24 +91,19 @@ public class CertainFateOrb : ModOrbTemplate
     public override async Task<IEnumerable<Creature>> Evoke(PlayerChoiceContext playerChoiceContext)
     {
         PlayEvokeSfx();
-        for (int i = 0; i < Owner.PlayerCombatState!.OrbQueue.Orbs.Count(); i++)
+        foreach (OrbModel orb in Owner.PlayerCombatState!.OrbQueue.Orbs.ToList())
         {
-            OrbModel orb = (OrbModel)Owner.PlayerCombatState!.OrbQueue.Orbs[Owner.PlayerCombatState!.OrbQueue.Orbs.Count-1].ClonePreservingMutability();
-            if (orb == null)
+            if (orb is not CertainFateOrb)
             {
-                return[Owner.Creature];
+                await OrbCmd.Evoke(playerChoiceContext, Owner, orb);
             }
-            else
-            {
-            
-                await OrbCmd.EvokeLast(playerChoiceContext, Owner);
-                await Cmd.Wait(0.1f);
-                if (orb is not CertainFateOrb)
-                {
-                    await ChannelOnFront(playerChoiceContext, orb);
-                }       
-            
-            }
+        }
+
+        if (Owner.Creature.Pets.FirstOrDefault(c => c.Monster is Mio) != null)
+        {
+            OrbModel orb = ModelDb.Orb<CertainFateOrb>().ToMutable();
+            orb.Owner = Owner;
+            await ChannelOnFront(playerChoiceContext, orb);
         }
         return[Owner.Creature];
     }

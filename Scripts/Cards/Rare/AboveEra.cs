@@ -51,21 +51,32 @@ namespace Haruka.Scripts.Cards.Rare
                 .Targeting(cardPlay.Target!)// 伤害目标是目标
                 .Execute(choiceContext);
 
-            var queue = Owner.PlayerCombatState!.OrbQueue;
+            var queue = Owner?.PlayerCombatState?.OrbQueue;
 
-            if (queue != null)
-            {
-                while (queue.Orbs.Count < Owner.GetOrbCapacity() || queue.Orbs.Any(o => o is not SpotlightOrb))
-            {
-                await OrbCmd.Channel<SpotlightOrb>(choiceContext, Owner);
-            }
+if (queue != null)
+{
+    var capacity = Math.Max(0, Owner.GetOrbCapacity());
+
+    for (var i = 0; i < capacity; i++)
+    {
+        var alreadyFullOfSpotlight =
+            queue.Orbs.Count >= capacity &&
+            queue.Orbs.All(o => o is SpotlightOrb);
+
+        if (alreadyFullOfSpotlight)
+            break;
+
+        await OrbCmd.Channel<SpotlightOrb>(choiceContext, Owner);
+    }
+}
             }            
 
     
 
 
 
-        }
+
+        
 
         public AboveEra() : base(energyCost, type, rarity, targetType)
         {

@@ -39,7 +39,7 @@ namespace Haruka.Scripts.Cards.Uncommon
 
         protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move)];
 
-        protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromKeyword(HarukaKeywords.ChannelOnFrontKeyword), HoverTipFactory.FromOrb<BubbleOrb>()];
+        protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromKeyword(HarukaKeywords.ChannelOnFrontKeyword), HoverTipFactory.FromOrb<SpotlightOrb>()];
 
         public override IEnumerable<CardKeyword> CanonicalKeywords => [];
 
@@ -50,7 +50,7 @@ namespace Haruka.Scripts.Cards.Uncommon
                 .TargetingAllOpponents(Owner.Creature.CombatState!) // 伤害目标是所有对手
                 .Execute(choiceContext);
 
-            OrbModel newOrbModel = ModelDb.Orb<BubbleOrb>().ToMutable();
+            OrbModel newOrbModel = ModelDb.Orb<SpotlightOrb>().ToMutable();
             newOrbModel.Owner = Owner;
 
             await ChannelOnFront(choiceContext, newOrbModel);
