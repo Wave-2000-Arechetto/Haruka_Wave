@@ -37,8 +37,8 @@ namespace Haruka.Scripts.Cards.Token
 [
     ModCardVars.ComputedDamage(
         "MioDamage",
-        9,
-        (card, _) => card is null ? 9 : card.DynamicVars["MioDamage"].BaseValue,
+        10,
+        (card, _) => card is null ? 10 : card.DynamicVars["MioDamage"].BaseValue,
         card => GetMio(card),
         ValueProp.Move)
 ];

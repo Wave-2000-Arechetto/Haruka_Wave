@@ -191,7 +191,7 @@
 	
 
 	"HARUKA_CARD_SUPPORT.title":"扶持",
-	"HARUKA_CARD_SUPPORT.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n如果[gold]澪[/gold]在场，获得{energyPrefix:energyIcons(1)}。",
+	"HARUKA_CARD_SUPPORT.description": "将[gold]斩[/gold]放入手牌。\n如果[gold]澪[/gold]在场，本回合使手牌中的所有[gold]斩[/gold]和[gold]寒晖[/gold]可以免费打出。",
 
 	"HARUKA_CARD_STUNT.title": "特技动作",
 	"HARUKA_CARD_STUNT.description":"抽{Cards:diff()}张牌。\n你的回合结束时，[gold]惊吓[/gold]3。",

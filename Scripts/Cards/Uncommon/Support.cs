@@ -25,27 +25,37 @@ namespace Haruka.Scripts.Cards.Uncommon
     [RegisterCard(typeof(HarukaCardPool))]
     public class Support : HarukaCard
     {
-        private const int energyCost = 2;
+        private const int energyCost = 1;
         private const CardType type = CardType.Skill;
         private const CardRarity rarity = CardRarity.Uncommon;
         private const TargetType targetType = TargetType.Self;
         private const bool shouldShowInCardLibrary = true;
 
-        public override bool GainsBlock => true;
+        
 
-        protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(15, ValueProp.Move)];
+        protected override IEnumerable<DynamicVar> CanonicalVars => [];
 
         public override IEnumerable<CardKeyword> CanonicalKeywords => [];
 
-        protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromKeyword(HarukaKeywords.MioKeyword)];
+        protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromKeyword(HarukaKeywords.MioKeyword), HoverTipFactory.FromCard<Slash>()];
 
         protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
         {
-            await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
+            CardModel slash = CombatState!.CreateCard<Slash>(Owner);
+            
+            await CardPileCmd.AddGeneratedCardToCombat(slash, PileType.Hand, Owner, CardPilePosition.Bottom);
+        
 
             if (Owner.Creature.Pets.FirstOrDefault(c => c.Monster is Mio) != null)
             {
-                await PlayerCmd.GainEnergy(1, Owner);
+                foreach (CardModel c in Owner.PlayerCombatState!.Hand.Cards)
+                {
+                    if (c is Slash || c is SnowGlow)
+                    {
+                        c.EnergyCost.SetThisTurn(0);
+                    }
+                }
+                
                 
             }
         }
@@ -58,7 +68,7 @@ namespace Haruka.Scripts.Cards.Uncommon
         // 升级后的效果逻辑
         protected override void OnUpgrade()
         {
-            DynamicVars.Block.UpgradeValueBy(5);
+            EnergyCost.UpgradeBy(-1);
         }
     }
 }
