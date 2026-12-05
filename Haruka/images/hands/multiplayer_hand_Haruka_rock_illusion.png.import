@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1vtv75t0e4uc"
-path="res://.godot/imported/multiplayer_hand_ray_point.png-415297e8807db47f80b0bec09737cdec.ctex"
+uid="uid://cwkxdw2qqi1gr"
+path="res://.godot/imported/multiplayer_hand_Haruka_rock_illusion.png-f4bd4fdc327e684fc07e4aa46895ccc4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Haruka/images/hands/multiplayer_hand_ray_point.png"
-dest_files=["res://.godot/imported/multiplayer_hand_ray_point.png-415297e8807db47f80b0bec09737cdec.ctex"]
+source_file="res://Haruka/images/hands/multiplayer_hand_Haruka_rock_illusion.png"
+dest_files=["res://.godot/imported/multiplayer_hand_Haruka_rock_illusion.png-f4bd4fdc327e684fc07e4aa46895ccc4.ctex"]
 
 [params]
 

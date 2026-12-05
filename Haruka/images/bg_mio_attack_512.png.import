@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d26rpumsjtj2y"
-path="res://.godot/imported/multiplayer_hand_ray_paper_shining.png-5fffb13779d2c6e002207eb12863be3e.ctex"
+uid="uid://cbh8fnyeyj05o"
+path="res://.godot/imported/bg_mio_attack_512.png-0fc25e448953ee2f9df3f12488f727ac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Haruka/images/hands/multiplayer_hand_ray_paper_shining.png"
-dest_files=["res://.godot/imported/multiplayer_hand_ray_paper_shining.png-5fffb13779d2c6e002207eb12863be3e.ctex"]
+source_file="res://Haruka/images/bg_mio_attack_512.png"
+dest_files=["res://.godot/imported/bg_mio_attack_512.png-0fc25e448953ee2f9df3f12488f727ac.ctex"]
 
 [params]
 

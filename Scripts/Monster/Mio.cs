@@ -25,10 +25,6 @@ public class Mio : ModMinionTemplate
 {
     public override bool HasDeathSfx => true;
 
-    public override bool IsHealthBarVisible => base.Creature.IsAlive;
-
-    
-
     public override int MinInitialHp => 12;
 
     public override int MaxInitialHp => 12;

@@ -45,13 +45,17 @@ public abstract class HarukaCard : ModCardTemplate
 
 
     public override CardAssetProfile AssetProfile => new(
-        PortraitPath: $"res://Haruka/images/cards/{replaceID(Id.Entry.ToLowerInvariant())}.png",
+        PortraitPath: 
+        $"res://Haruka/images/cards/{replaceID(Id.Entry.ToLowerInvariant())}.png",
         // 根据不同类型设置不同卡框
-        FramePath: (Type, Pool) switch
+        FramePath: (Type, Pool, IsMioCard) switch
         {
-            (CardType.Attack, HarukaCardPool) => "res://Haruka/images/bg_attack_512.png",
-            (CardType.Power, HarukaCardPool) => "res://Haruka/images/bg_power_512.png",
-            (CardType.Skill, HarukaCardPool) => "res://Haruka/images/bg_skill_512.png",
+            (CardType.Attack, HarukaCardPool, false) => "res://Haruka/images/bg_attack_512.png",
+            (CardType.Power, HarukaCardPool, false) => "res://Haruka/images/bg_power_512.png",
+            (CardType.Skill, HarukaCardPool, false) => "res://Haruka/images/bg_skill_512.png",
+            (CardType.Attack, HarukaCardPool, true) => "res://Haruka/images/bg_mio_attack_512.png",
+            (CardType.Power, HarukaCardPool, true) => "res://Haruka/images/bg_mio_power_512.png",
+            (CardType.Skill, HarukaCardPool, true) => "res://Haruka/images/bg_mio_skill_512.png",
             _ => ""
         },
         PortraitBorderPath: "res://Haruka/images/bg_border.png",

@@ -43,7 +43,7 @@ namespace Haruka.Scripts.Cards.Uncommon
         
 
         protected override IEnumerable<DynamicVar> CanonicalVars => [new CalculationBaseVar(7m),
-		new ExtraDamageVar(2m),
+		new ExtraDamageVar(3m),
 		new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
             (CardModel card, Creature? _) => GetEmotionMultiplier(card, _)
         )];
@@ -108,6 +108,7 @@ namespace Haruka.Scripts.Cards.Uncommon
         // 升级后的效果逻辑
         protected override void OnUpgrade()
         {
+            DynamicVars.CalculationBase.UpgradeValueBy(2);
             DynamicVars.ExtraDamage.UpgradeValueBy(1);
         }
     }

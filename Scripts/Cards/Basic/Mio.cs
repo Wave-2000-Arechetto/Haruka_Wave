@@ -30,6 +30,8 @@ namespace Haruka.Scripts.Cards.Basic
         private const TargetType targetType = TargetType.Self;
         private const bool shouldShowInCardLibrary = true;
 
+        public override bool IsMioCard => true;
+
         protected override IEnumerable<DynamicVar> CanonicalVars => [];
 
         protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromKeyword(HarukaKeywords.MioKeyword), HoverTipFactory.FromCard<Slash>()];

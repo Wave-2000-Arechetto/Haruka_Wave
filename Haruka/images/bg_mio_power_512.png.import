@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ch4h4cgat8kw3"
-path="res://.godot/imported/multiplayer_hand_ray_point_shining.png-b635ee5f965e8d18beba1d04c9f77ee9.ctex"
+uid="uid://bowriiv15irw7"
+path="res://.godot/imported/bg_mio_power_512.png-d3e972f16a660fe44d0877c447a2b9dd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Haruka/images/hands/multiplayer_hand_ray_point_shining.png"
-dest_files=["res://.godot/imported/multiplayer_hand_ray_point_shining.png-b635ee5f965e8d18beba1d04c9f77ee9.ctex"]
+source_file="res://Haruka/images/bg_mio_power_512.png"
+dest_files=["res://.godot/imported/bg_mio_power_512.png-d3e972f16a660fe44d0877c447a2b9dd.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfutw42fm5651"
-path="res://.godot/imported/multiplayer_hand_ray_point_swim.png-0e6dbe6e7a87f52549ecb3293a8ce684.ctex"
+uid="uid://dxjc72odmnlja"
+path="res://.godot/imported/bg_mio_skill_512.png-afc54b1245a193c84d1bde3a026ceb65.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Haruka/images/hands/multiplayer_hand_ray_point_swim.png"
-dest_files=["res://.godot/imported/multiplayer_hand_ray_point_swim.png-0e6dbe6e7a87f52549ecb3293a8ce684.ctex"]
+source_file="res://Haruka/images/bg_mio_skill_512.png"
+dest_files=["res://.godot/imported/bg_mio_skill_512.png-afc54b1245a193c84d1bde3a026ceb65.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3mcjvhdf4d0u"
-path="res://.godot/imported/multiplayer_hand_ray_scissors.png-133efcc8d57cc78ab37b46b223afdd53.ctex"
+uid="uid://df2njhs5oc74n"
+path="res://.godot/imported/multiplayer_hand_haruka_paper_illusion.png-2b62dc4040152beffae717abe5043af1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Haruka/images/hands/multiplayer_hand_ray_scissors.png"
-dest_files=["res://.godot/imported/multiplayer_hand_ray_scissors.png-133efcc8d57cc78ab37b46b223afdd53.ctex"]
+source_file="res://Haruka/images/hands/multiplayer_hand_haruka_paper_illusion.png"
+dest_files=["res://.godot/imported/multiplayer_hand_haruka_paper_illusion.png-2b62dc4040152beffae717abe5043af1.ctex"]
 
 [params]
 

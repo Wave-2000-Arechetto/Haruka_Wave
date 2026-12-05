@@ -39,8 +39,7 @@ namespace Haruka.Scripts.Cards.Uncommon
              
             while (Owner.PlayerCombatState!.OrbQueue.Orbs.Count > 0 && Owner.PlayerCombatState!.OrbQueue.Orbs[0] is not BubbleOrb)
             {
-                await OrbCmd.EvokeNext(choiceContext, Owner);
-                await CardPileCmd.Draw(choiceContext, Owner);
+                await OrbCmd.Channel<BubbleOrb>(choiceContext, Owner);
             }
         }
 

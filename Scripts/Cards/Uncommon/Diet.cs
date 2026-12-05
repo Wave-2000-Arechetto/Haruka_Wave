@@ -75,7 +75,7 @@ namespace Haruka.Scripts.Cards.Uncommon
         protected override void OnUpgrade()
         {
             
-            DynamicVars["Amount"].UpgradeValueBy(1);
+            DynamicVars.Damage.UpgradeValueBy(4);
         }
     }
 }
