@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cf3pjrws6s77n"
-path="res://.godot/imported/bg_power_track_512.png-4c38ab426373804b537083f276a26c65.ctex"
+uid="uid://crrrrdidbg2jv"
+path="res://.godot/imported/bg_mio_attack_512_colorless.png-63fa51ddda510e4dbb7230043ef88ff9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Haruka/images/bg_power_track_512.png"
-dest_files=["res://.godot/imported/bg_power_track_512.png-4c38ab426373804b537083f276a26c65.ctex"]
+source_file="res://Haruka/images/bg_mio_attack_512_colorless.png"
+dest_files=["res://.godot/imported/bg_mio_attack_512_colorless.png-63fa51ddda510e4dbb7230043ef88ff9.ctex"]
 
 [params]
 

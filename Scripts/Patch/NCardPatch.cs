@@ -21,9 +21,9 @@ public static class NCardFramePatch
 
         Vector2 scale = frame.Scale;
         bool isHaruka = __instance.Model is HarukaCard &&
-                        (__instance.Model.Pool is HarukaCardPool);
+                        (__instance.Model.Pool is HarukaCardPool || __instance.Model.Pool is TokenCardPool);
 
-        bool isMio = __instance.Model is HarukaCard card &&(__instance.Model.Pool is HarukaCardPool) &&
+        bool isMio = __instance.Model is HarukaCard card &&(__instance.Model.Pool is HarukaCardPool || __instance.Model.Pool is TokenCardPool) &&
                       card.IsMioCard;
         if (isMio)
         {

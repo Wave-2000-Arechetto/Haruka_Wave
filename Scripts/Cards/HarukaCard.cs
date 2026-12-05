@@ -18,6 +18,7 @@ using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Orbs;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.Orbs;
@@ -53,9 +54,15 @@ public abstract class HarukaCard : ModCardTemplate
             (CardType.Attack, HarukaCardPool, false) => "res://Haruka/images/bg_attack_512.png",
             (CardType.Power, HarukaCardPool, false) => "res://Haruka/images/bg_power_512.png",
             (CardType.Skill, HarukaCardPool, false) => "res://Haruka/images/bg_skill_512.png",
+            (CardType.Attack, TokenCardPool, false) => "res://Haruka/images/bg_attack_512_colorless.png",
+            (CardType.Power, TokenCardPool, false) => "res://Haruka/images/bg_power_512_colorless.png",
+            (CardType.Skill, TokenCardPool, false) => "res://Haruka/images/bg_skill_512_colorless.png",
             (CardType.Attack, HarukaCardPool, true) => "res://Haruka/images/bg_mio_attack_512.png",
             (CardType.Power, HarukaCardPool, true) => "res://Haruka/images/bg_mio_power_512.png",
             (CardType.Skill, HarukaCardPool, true) => "res://Haruka/images/bg_mio_skill_512.png",
+            (CardType.Attack, TokenCardPool, true) => "res://Haruka/images/bg_mio_attack_512_colorless.png",
+            (CardType.Power, TokenCardPool, true) => "res://Haruka/images/bg_mio_power_512_colorless.png",
+            (CardType.Skill, TokenCardPool, true) => "res://Haruka/images/bg_mio_skill_512_colorless.png",
             _ => ""
         },
         PortraitBorderPath: "res://Haruka/images/bg_border.png",

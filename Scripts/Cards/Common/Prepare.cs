@@ -28,6 +28,8 @@ namespace Haruka.Scripts.Cards.Common
         private const TargetType targetType = TargetType.Self;
         private const bool shouldShowInCardLibrary = true;
 
+        public override bool IsMioCard => true;
+
         public override bool GainsBlock => true;
 
         protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(14, ValueProp.Move)];

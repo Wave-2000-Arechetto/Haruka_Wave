@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bt1nq3iygdc4e"
-path="res://.godot/imported/bg_skill_track_512.png-d63dffe7b1dfcbc3e968408c6801d4f0.ctex"
+uid="uid://cd1x3lkcbt253"
+path="res://.godot/imported/bg_skill_512_colorless.png-6b08f7197a1c5d812ae5b68b6c430eb8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Haruka/images/bg_skill_track_512.png"
-dest_files=["res://.godot/imported/bg_skill_track_512.png-d63dffe7b1dfcbc3e968408c6801d4f0.ctex"]
+source_file="res://Haruka/images/bg_skill_512_colorless.png"
+dest_files=["res://.godot/imported/bg_skill_512_colorless.png-6b08f7197a1c5d812ae5b68b6c430eb8.ctex"]
 
 [params]
 

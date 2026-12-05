@@ -31,7 +31,7 @@ namespace Haruka.Scripts.Cards.Uncommon
         private const TargetType targetType = TargetType.Self;
         private const bool shouldShowInCardLibrary = true;
 
-        
+        public override bool IsMioCard => true;
 
         protected override IEnumerable<DynamicVar> CanonicalVars => [];
 
