@@ -24,7 +24,7 @@
 	"HARUKA_CARD_DUAL_DANCE.title": "Duet",
 	"HARUKA_CARD_DUAL_DANCE.description": "[gold]Channel[/gold] 1 [gold]Bubble[/gold] Orb.\n[gold]Mio[/gold] deals {MioDamage:diff()} damage.",
 	"HARUKA_CARD_RETURN.title": "Shattered Foam, Returning Dreams",
-	"HARUKA_CARD_RETURN.description": "Repeat {Time:diff()} times: Choose 1 of the following 4 effects at random:\n[gold]Channel[/gold] 1 [gold]Bubble[/gold] Orb.\nDeal {Damage:diff()} damage to a random enemy.\nGain {energyPrefix:energyIcons(1)}.\nDraw 2 cards.",
+	"HARUKA_CARD_RETURN.description": "\nRepeat {Time:diff()} times: Choose 1 of the following 4 effects at random:\n[gold]Channel[/gold] 1 [gold]Bubble[/gold] Orb.\nDeal {Damage:diff()} damage to a random enemy.\nGain {energyPrefix:energyIcons(1)}.\nDraw 2 cards.",
 	"HARUKA_CARD_PANIC_STRIKE.title": "Panic Strike",
 	"HARUKA_CARD_PANIC_STRIKE.description": "Deal {Damage:diff()} damage.\n[gold]Scare[/gold] 1.",
 	"HARUKA_CARD_DEEP_BREATHE.title": "Deep Breath",

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Haruka.Scripts.Patch;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -37,18 +38,21 @@ public sealed class ScenePower : AbstractHarukaPower
 
     public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
     {
-        if (card.Owner != Owner.Player) return;
+        var player = Owner.Player;
+        if (player is null || card.Owner != player) return;
 
         var data = GetInternalData<Data>();
         data.cardsLeft--;
-        InvokeDisplayAmountChanged();
+        if (data.cardsLeft > 0)
+        {
+            InvokeDisplayAmountChanged();
+            return;
+        }
 
-        if (data.cardsLeft > 0) return;
-
-        Flash();
-        await OrbCmd.Channel<BubbleOrb>(choiceContext, Owner.Player);
-
+        // 充能可能激发烟花球并再次抽牌，先开始下一轮计数。
         data.cardsLeft = BaseCardsLeft;
         InvokeDisplayAmountChanged();
+        Flash();
+        await OrbChannelPatch.AfterCurrentChannel(player, () => OrbCmd.Channel<BubbleOrb>(choiceContext, player));
     }
 }

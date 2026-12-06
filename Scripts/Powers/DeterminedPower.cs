@@ -46,7 +46,7 @@ public class DeterminedPower : AbstractHarukaPower
         {
             return 0m;
         }
-        if (!(cardSource.Pool is ColorlessCardPool || cardSource.Pool is TokenCardPool || cardSource.Rarity == CardRarity.Token))
+        if (!(cardSource.Pool is ColorlessCardPool || cardSource.Pool is TokenCardPool || cardSource.Rarity == CardRarity.Token || cardSource.Pool is EventCardPool))
         {
             return 0m;
         }

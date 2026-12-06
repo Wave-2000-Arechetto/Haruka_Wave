@@ -1,65 +1,49 @@
-using MegaCrit.Sts2.Core.Nodes.Cards;
-using HarmonyLib;
 using Godot;
+using HarmonyLib;
 using Haruka.Scripts.Cards;
 using Haruka.Scripts.Pools;
 using MegaCrit.Sts2.Core.Models.CardPools;
+using MegaCrit.Sts2.Core.Nodes.Cards;
 
-[HarmonyPatch(typeof(NCard),"Reload")]
+[HarmonyPatch(typeof(NCard), "Reload")]
 public static class NCardFramePatch
 {
-    public static float HarukaScale = 440/320f;
+    private const string OriginalPositionKey = "haruka_original_frame_position";
 
-    public static float MioScale = 480/320f;
-
+    public static float HarukaScale = 440f / 320f;
+    public static float MioScale = 480f / 320f;
     public static float HarukaOffsetY = -10f;
+    public static float MioOffsetY = 10f;
+
     [HarmonyPostfix]
-    public static void Postfix(NCard __instance)
+    public static void Postfix(NCard __instance, TextureRect? ____frame)
     {
-        TextureRect? frame = AccessTools.Field(typeof(NCard), "_frame")?.GetValue(__instance) as TextureRect;
-        if (frame == null) return;
+        if (____frame is null || !__instance.IsNodeReady())
+            return;
 
-        Vector2 scale = frame.Scale;
-        bool isHaruka = __instance.Model is HarukaCard &&
-                        (__instance.Model.Pool is HarukaCardPool || __instance.Model.Pool is TokenCardPool);
+        TextureRect frame = ____frame;
 
-        bool isMio = __instance.Model is HarukaCard card &&(__instance.Model.Pool is HarukaCardPool || __instance.Model.Pool is TokenCardPool) &&
-                      card.IsMioCard;
-        if (isMio)
+        if (__instance.Model is HarukaCard card &&
+            (card.Pool is HarukaCardPool || card.Pool is TokenCardPool))
         {
-            // 第一次进入时记录原始位置（必须在改 Position 之前）
-            if (!frame.HasMeta("orig_pos"))
-                frame.SetMeta("orig_pos", frame.Position);
+            if (!frame.HasMeta(OriginalPositionKey))
+                frame.SetMeta(OriginalPositionKey, frame.Position);
 
-            Vector2 orig = (Vector2)frame.GetMeta("orig_pos");
-            frame.Scale = new(MioScale, MioScale);
-            frame.Position = new(orig.X, orig.Y - HarukaOffsetY);
-            frame.Material = null;
-        }
-        else if (isHaruka)
-        {
-            // 第一次进入时记录原始位置（必须在改 Position 之前）
-            if (!frame.HasMeta("orig_pos"))
-                frame.SetMeta("orig_pos", frame.Position);
+            Vector2 originalPosition = frame.GetMeta(OriginalPositionKey).AsVector2();
+            float scale = card.IsMioCard ? MioScale : HarukaScale;
+            float offsetY = card.IsMioCard ? MioOffsetY : HarukaOffsetY;
 
-            Vector2 orig = (Vector2)frame.GetMeta("orig_pos");
-            frame.Scale = new(HarukaScale, HarukaScale);
-            frame.Position = new(orig.X, orig.Y + HarukaOffsetY);
-            frame.Material = null;
-        }
-        
-        else if (scale.X == HarukaScale && scale.Y == HarukaScale)
-        {
-            frame.Scale = new(1, 1);
-
-            // 用记录的原值还原，而不是写死 0
-            if (frame.HasMeta("orig_pos"))
-            {
-                frame.Position = (Vector2)frame.GetMeta("orig_pos");
-                frame.RemoveMeta("orig_pos");
-            }
+            frame.Scale = Vector2.One * scale;
+            frame.Position = originalPosition + new Vector2(0f, offsetY);
+            return;
         }
 
+        frame.Scale = Vector2.One;
 
+        if (frame.HasMeta(OriginalPositionKey))
+        {
+            frame.Position = frame.GetMeta(OriginalPositionKey).AsVector2();
+            frame.RemoveMeta(OriginalPositionKey);
+        }
     }
 }

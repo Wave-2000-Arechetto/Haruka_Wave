@@ -36,7 +36,7 @@
 	"HARUKA_CARD_DUAL_DANCE.description": "[gold]生成[/gold]1个[gold]浮泡[/gold]充能球。\n[gold]澪[/gold]造成{MioDamage:diff()}点伤害。",
 
 	"HARUKA_CARD_RETURN.title": "沫碎梦回",
-	"HARUKA_CARD_RETURN.description": "重复{Time:diff()}次：随机从以下4项中选择1项：\n[gold]生成[/gold]1个[gold]浮泡[/gold]充能球。\n随机造成{Damage:diff()}点伤害。\n获得{energyPrefix:energyIcons(1)}。\n抽2张牌。",
+	"HARUKA_CARD_RETURN.description": "\n重复{Time:diff()}次：随机从以下4项中选择1项：\n[gold]生成[/gold]1个[gold]浮泡[/gold]充能球。\n随机造成{Damage:diff()}点伤害。\n获得{energyPrefix:energyIcons(1)}。\n抽2张牌。",
 
 
 
