@@ -188,7 +188,7 @@ public class Mio : ModMinionTemplate
 
     public bool IsMioReduced = false;
 
-    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTime time)
     {
         if (target == base.Creature.PetOwner?.Creature
         && Creature.IsAlive)
