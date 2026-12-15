@@ -11,7 +11,6 @@ using MegaCrit.Sts2.Core.ValueProps;
 using MinionLib.Minion;
 using STS2RitsuLib.Scaffolding.Content;
 using Godot;
-using HarmonyLib;
 using Haruka.RitsuAdapters;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Combat;
@@ -188,7 +187,7 @@ public class Mio : ModMinionTemplate
 
     public bool IsMioReduced = false;
 
-    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTime time)
+    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
         if (target == base.Creature.PetOwner?.Creature
         && Creature.IsAlive)
@@ -201,8 +200,9 @@ public class Mio : ModMinionTemplate
             
             return 0.5m * amount;
         }
-        return base.ModifyHpLostBeforeOsty(target, amount, props, dealer, cardSource);
+        return base.ModifyHpLostAfterOsty(target, amount, props, dealer, cardSource, timing);
     }
+
 
 
     
